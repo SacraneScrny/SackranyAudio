@@ -2,7 +2,7 @@
 
 using UnityEngine;
 
-namespace Sackrany.GameAudio.SackranyAudio.Components
+namespace SackranyAudio.Components
 {
     [AddComponentMenu("")]
     [RequireComponent(typeof(AudioSource))]
@@ -32,7 +32,7 @@ namespace Sackrany.GameAudio.SackranyAudio.Components
         void Awake()
         {
             _audioSource = GetComponent<AudioSource>();
-            _audioSource.outputAudioMixerGroup = GameAudioRuntimeData.GetMixerGroup();
+            _audioSource.outputAudioMixerGroup = GameAudioMixer.GetMixerGroup();
             _audioSource.playOnAwake = false;
         }
         
@@ -74,7 +74,7 @@ namespace Sackrany.GameAudio.SackranyAudio.Components
         }
         public RuntimeAudioComponent Group(AudioManager.AudioGroup group)
         {
-            _audioSource.outputAudioMixerGroup = GameAudioRuntimeData.GetMixerGroup(group);
+            _audioSource.outputAudioMixerGroup = GameAudioMixer.GetMixerGroup(group);
             return this;
         }
         
@@ -107,7 +107,7 @@ namespace Sackrany.GameAudio.SackranyAudio.Components
             _audioSource.minDistance = playData.MinDistance;
             _audioSource.maxDistance = playData.MaxDistance;
             _audioSource.spread = playData.Spread;
-            _audioSource.outputAudioMixerGroup = GameAudioRuntimeData.GetMixerGroup(playData.Group);
+            _audioSource.outputAudioMixerGroup = GameAudioMixer.GetMixerGroup(playData.Group);
             _currentDelay = playData.Delay <= Time.deltaTime ? null : playData.Delay;
         }
         public void Play(

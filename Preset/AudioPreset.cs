@@ -2,7 +2,7 @@
 
 using UnityEngine;
 
-namespace Sackrany.GameAudio.SackranyAudio.Preset
+namespace SackranyAudio.Preset
 {
     [Serializable]
     public struct AudioPreset

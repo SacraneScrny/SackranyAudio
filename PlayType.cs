@@ -1,4 +1,4 @@
-﻿namespace Sackrany.GameAudio.SackranyAudio
+﻿namespace SackranyAudio
 {
     public enum PlayType
     {

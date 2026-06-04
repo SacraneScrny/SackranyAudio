@@ -1,6 +1,6 @@
-﻿using Sackrany.GameAudio.SackranyAudio.Components;
+﻿using SackranyAudio.Components;
 
-namespace Sackrany.GameAudio.SackranyAudio.Preset
+namespace SackranyAudio.Preset
 {
     public static class AudioPresetExtensions
     {

@@ -3,7 +3,7 @@
 using Sackrany.ConfigSystem;
 using Sackrany.ConfigSystem.SackranyConfig;
 
-namespace Sackrany.GameAudio.SackranyAudio.Configurations
+namespace SackranyAudio.Configurations
 {
     [Serializable]
     public class GameAudioConfig : IDynamicConfig

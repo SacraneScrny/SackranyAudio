@@ -2,12 +2,12 @@
 
 using Sackrany.ConfigSystem;
 using Sackrany.ConfigSystem.SackranyConfig;
-using Sackrany.GameAudio.SackranyAudio.Components;
-using Sackrany.GameAudio.SackranyAudio.Configurations;
+using SackranyAudio.Components;
+using SackranyAudio.Configurations;
 
 using UnityEngine;
 
-namespace Sackrany.GameAudio.SackranyAudio
+namespace SackranyAudio
 {
     public static partial class AudioManager
     {
@@ -49,8 +49,7 @@ namespace Sackrany.GameAudio.SackranyAudio
             Application.quitting -= OnQuitting;
             Application.quitting += OnQuitting;
 
-            // Ленивое создание: GameAudioRuntimeData сам подтянет микшер из Resources.
-            InternalApplySettings(ConfigGet<GameAudioConfig>.Value, GameAudioRuntimeData.Instance);
+            InternalApplySettings(ConfigGet<GameAudioConfig>.Value);
         }
 
         public static void Play(
@@ -67,12 +66,15 @@ namespace Sackrany.GameAudio.SackranyAudio
             audio.Play(clip, () => _pool.Release(audio), playType);
         }
 
-        public static void ApplySettings(GameAudioConfig config) 
-            => InternalApplySettings(config, GameAudioRuntimeData.Instance);
-        static void InternalApplySettings(GameAudioConfig config, GameAudioRuntimeData data)
+        public static void ApplySettings(GameAudioConfig config)
+            => InternalApplySettings(config);
+        static void InternalApplySettings(GameAudioConfig config)
         {
+            var mixer = GameAudioMixer.Mixer;
+            if (mixer == null) return;
+
             var meta = ConfigGet<GameAudioMetadataConfig>.Value;
-            
+
             float Volume(float normalized)
             {
                 if (config.Muted) return meta.MinDb;
@@ -81,11 +83,11 @@ namespace Sackrany.GameAudio.SackranyAudio
                 db = Mathf.Clamp(db, meta.MinDb, meta.MaxDb);
                 return db;
             }
-            
-            data.Mixer?.SetFloat(meta.MasterVolume, Volume(config.MasterVolume));
-            data.Mixer?.SetFloat(meta.GameVolume, Volume(config.GameVolume * config.MasterVolume));
-            data.Mixer?.SetFloat(meta.MusicVolume, Volume(config.MusicVolume * config.MasterVolume));
-            data.Mixer?.SetFloat(meta.UIVolume, Volume(config.UIVolume * config.MasterVolume));
+
+            mixer.SetFloat(GameAudioMixer.MasterVolume, Volume(config.MasterVolume));
+            mixer.SetFloat(GameAudioMixer.GameVolume, Volume(config.GameVolume * config.MasterVolume));
+            mixer.SetFloat(GameAudioMixer.MusicVolume, Volume(config.MusicVolume * config.MasterVolume));
+            mixer.SetFloat(GameAudioMixer.UIVolume, Volume(config.UIVolume * config.MasterVolume));
         }
 
         static void OnQuitting()
