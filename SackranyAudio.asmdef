@@ -1,8 +1,7 @@
 {
-    "name": "Sackrany.Audio",
-    "rootNamespace": "Sackrany.GameAudio",
+    "name": "SackranyAudio",
+    "rootNamespace": "SackranyAudio",
     "references": [
-        "Sackrany.Utils",
         "Sackrany.Config"
     ],
     "includePlatforms": [],

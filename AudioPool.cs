@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 
-using Sackrany.GameAudio.SackranyAudio.Components;
+using SackranyAudio.Components;
 
 using UnityEngine;
 
 using Object = UnityEngine.Object;
 
-namespace Sackrany.GameAudio.SackranyAudio
+namespace SackranyAudio
 {
     public class AudioPool : IDisposable
     {

@@ -8,14 +8,13 @@ AudioManager.Play(clip, position, playData);     // с параметрами
 clip.Prepare().Volume(0.5f).Group(AudioManager.AudioGroup.UI).Play();
 ```
 
-**Настройка микшера (важно, системной сцены больше нет):**
-`GameAudioRuntimeData` грузит `AudioMixer` из `Resources` по пути `MixerResourcePath`
-из `GameAudioMetadataConfig` (по умолчанию `Audio/SackranyMixer`) и резолвит группы по
-именам (`Master`/`Game`/`Music`/`UI`). Положи `.mixer` в любую папку `Resources/Audio/`
-или поправь путь и имена групп в конфиге. Если миксер не найден — звук играет без него
-(с предупреждением).
+**Микшер захардкожен:** `GameAudioMixer` лениво грузит единственный `SackranyMixer`
+из `Resources/Audio/SackranyMixer`. Путь, имена групп (`Master`/`Game`/`Music`/`UI`)
+и exposed-параметров (`MasterVolume`/…) зашиты в коде — настраивать нечего. Просто
+положи `SackranyMixer.mixer` в `Resources/Audio/`. Если миксер не найден — звук играет
+без него (с предупреждением).
 
 **Конфиги:** `GameAudioConfig` (громкости, динамический), `GameAudioMetadataConfig`
-(имена параметров/групп, путь к микшеру).
+(`MinDb`/`MaxDb`/`DbOffset` для перевода громкости в дБ).
 
-**Зависимости:** `Sackrany.Utils`, `Sackrany.Config`. **Editor:** нет.
+**Зависимости:** `Sackrany.Config`. **Editor:** нет.

@@ -1,8 +1,8 @@
-﻿using Sackrany.GameAudio.SackranyAudio.Components;
+﻿using SackranyAudio.Components;
 
 using UnityEngine;
 
-namespace Sackrany.GameAudio.SackranyAudio
+namespace SackranyAudio
 {
     public static partial class AudioManager
     {        
