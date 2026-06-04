@@ -1,9 +1,8 @@
 ﻿using System;
-
-using Sackrany.ConfigSystem;
-using Sackrany.ConfigSystem.SackranyConfig;
 using SackranyAudio.Components;
 using SackranyAudio.Configurations;
+
+using SackranyConfig;
 
 using UnityEngine;
 

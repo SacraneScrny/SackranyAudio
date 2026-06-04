@@ -1,7 +1,6 @@
-using System;
+﻿using System;
 
-using Sackrany.ConfigSystem;
-using Sackrany.ConfigSystem.SackranyConfig;
+using SackranyConfig;
 
 namespace SackranyAudio.Configurations
 {

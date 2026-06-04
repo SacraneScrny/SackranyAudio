@@ -2,7 +2,8 @@
     "name": "SackranyAudio",
     "rootNamespace": "SackranyAudio",
     "references": [
-        "Sackrany.Config"
+        "Sackrany.Config",
+        "SackranyConfig"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
