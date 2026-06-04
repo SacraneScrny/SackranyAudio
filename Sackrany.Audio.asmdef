@@ -1,0 +1,17 @@
+{
+    "name": "Sackrany.Audio",
+    "rootNamespace": "Sackrany.GameAudio",
+    "references": [
+        "Sackrany.Utils",
+        "Sackrany.Config"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
